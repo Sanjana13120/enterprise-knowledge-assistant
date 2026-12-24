@@ -9,3 +9,5 @@ python-multipart
 pypdf
 pytest
 httpx
+langchain-core
+langchain-text-splitters
