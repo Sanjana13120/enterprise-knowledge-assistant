@@ -35,8 +35,21 @@ async def upload_document(file: UploadFile = File(...), db: Session = Depends(ge
     with file_path.open("wb") as buffer:
         buffer.write(file_content)
 
-    chunks = process_pdf(file_path)
-    result = save_document_with_chunks(db=db, filename=file.filename, stored_filename=stored_filename, chunks=chunks)
+    try:
+        chunks, embeddings = process_pdf(file_path)
+
+        result = save_document_with_chunks(
+            db=db,
+            filename=file.filename,
+            stored_filename=stored_filename,
+            chunks=chunks,
+            embeddings= embeddings
+        )
+
+    except Exception:
+        file_path.unlink(missing_ok=True)
+        raise
+
     return {
         "message": "PDF uploaded and saved successfully",
         "filename": file.filename,

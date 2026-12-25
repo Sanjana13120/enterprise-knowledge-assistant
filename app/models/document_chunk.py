@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from sqlalchemy import Integer, Text, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from pgvector.sqlalchemy import Vector
 
 from app.db.base import Base
 
@@ -20,3 +21,6 @@ class DocumentChunk(Base):
     chunk_text: Mapped[str] = mapped_column(Text, nullable=False)
     page_number: Mapped[int | None] = mapped_column(Integer, nullable=True)
     document: Mapped["Document"] = relationship("Document",back_populates="chunks" )
+    embedding: Mapped[list[float] | None] = mapped_column(
+    Vector(384),
+    nullable=True)

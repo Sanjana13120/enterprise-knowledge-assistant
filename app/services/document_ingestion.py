@@ -3,6 +3,7 @@ from pathlib import Path
 from pypdf import PdfReader
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from app.services.embedding_service import generate_embeddings
 
 
 def extract_text_from_pdf(file_path: Path):
@@ -43,4 +44,7 @@ def process_pdf(file_path: Path):
     pages = extract_text_from_pdf(file_path)
     chunks = split_documents(pages)
 
-    return chunks
+    texts =  [chunk.page_content for chunk in chunks]
+    embeddings =  generate_embeddings(texts)
+
+    return chunks, embeddings
