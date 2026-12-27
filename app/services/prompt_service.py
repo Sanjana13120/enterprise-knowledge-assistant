@@ -22,7 +22,10 @@ def get_answer_prompt():
                    provide only the supported information and clearly
                    identify what is missing.
                 6. Do not present assumptions as facts.
-                7. Include source and page references when available.
+                7. Do not include source names, page references, or citations
+                in the answer. The application returns source metadata separately.
+                8. Keep the answer concise and directly address the question.
+                9. Include only factual claims explicitly supported by the context.
 
                 Retrieved documentation:
                 {context}

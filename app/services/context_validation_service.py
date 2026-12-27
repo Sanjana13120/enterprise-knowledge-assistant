@@ -1,4 +1,4 @@
-
+import httpx
 from app.services.llm_service import get_llm
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
@@ -45,7 +45,7 @@ def validate_context(question: str, retrieved_chunks: list) -> bool:
         ]
     )
 
-    chain = prompt | get_llm() | StrOutputParser()
+    chain = (prompt | get_llm() | StrOutputParser()).with_retry(retry_if_exception_type=(httpx.TimeoutException, httpx.ConnectError),stop_after_attempt=3,wait_exponential_jitter=True)
 
     result = chain.invoke(
         {

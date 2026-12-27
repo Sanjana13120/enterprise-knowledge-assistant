@@ -1,4 +1,5 @@
 from langchain_core.output_parsers import StrOutputParser
+import httpx
 
 from app.services.llm_service import get_llm
 from app.services.prompt_service import get_answer_prompt
@@ -42,13 +43,12 @@ def generate_answer(question: str, retrieved_chunks: list):
     prompt = get_answer_prompt()
     llm = get_llm()
 
-    chain = prompt | llm | StrOutputParser()
+    chain = (prompt | llm | StrOutputParser()).with_retry(retry_if_exception_type=(httpx.TimeoutException, httpx.ConnectError), stop_after_attempt=3, wait_exponential_jitter=True)
 
     answer = chain.invoke({
         "context": context,
         "question": question,
     })
-
 
     if not validate_answer(answer, context):
         return {
