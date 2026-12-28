@@ -3,7 +3,7 @@ import httpx
 
 from app.services.llm_service import get_llm
 from app.services.prompt_service import get_answer_prompt
-from app.services.context_validation_service import validate_context
+
 from app.services.answer_validation_service import validate_answer
 
 
@@ -15,7 +15,7 @@ INSUFFICIENT_CONTEXT_MESSAGE = (
 
 
 def generate_answer(question: str, retrieved_chunks: list):
-    if not validate_context(question, retrieved_chunks):
+    if not retrieved_chunks:
         return {
             "answer": INSUFFICIENT_CONTEXT_MESSAGE,
             "sources": [],
@@ -25,7 +25,7 @@ def generate_answer(question: str, retrieved_chunks: list):
     context_parts = []
     sources = []
 
-    for chunk, filename, distance in retrieved_chunks:
+    for chunk, filename, rrf_score in retrieved_chunks:
         context_parts.append(
             f"Source: {filename}\n"
             f"Page: {chunk.page_number}\n"
@@ -56,6 +56,7 @@ def generate_answer(question: str, retrieved_chunks: list):
             "sources": [],
             "context_found": True,
         }
+
 
     return {
         "answer": answer,

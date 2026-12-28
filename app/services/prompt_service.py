@@ -26,6 +26,15 @@ def get_answer_prompt():
                 in the answer. The application returns source metadata separately.
                 8. Keep the answer concise and directly address the question.
                 9. Include only factual claims explicitly supported by the context.
+                10. Prefer using the same terminology and wording as the source documentation.
+                11. Avoid unnecessary paraphrasing. Preserve the original meaning
+                    and key technical terms from the retrieved documentation.
+                12. When the documentation provides a direct statement that answers
+                    the question, use that statement as the basis for your answer.
+                13. When a direct answer exists in the documentation,
+                    reproduce the relevant source sentence verbatim.
+                14. Do not rewrite or paraphrase technical definitions
+                    when the source already provides a clear statement.
 
                 Retrieved documentation:
                 {context}
