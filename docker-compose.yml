@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    container_name: enterprise-knowledge-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.docker
+    environment:
+      APP_NAME: Enterprise Knowledge Assistant
+      APP_ENV: development
+      DEBUG: "false"
+    networks:
+      - eka-network
+
+networks:
+  eka-network:
+    external: true

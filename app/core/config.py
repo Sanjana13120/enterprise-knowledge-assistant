@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = True
     DATABASE_URL : str
+    OLLAMA_BASE_URL: str = "http://localhost:11434"
     RETRIEVAL_DISTANCE_THRESHOLD: float = 0.50
 
     model_config = SettingsConfigDict(
